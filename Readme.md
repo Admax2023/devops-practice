@@ -1,3 +1,3 @@
 # DEVOPS PRACTICE
 
-backend python ( Fast API + Alembic) + Frontend
+backend python ( Fast API + Alembic) 
