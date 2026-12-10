@@ -13,4 +13,4 @@ jobs:
    - name: Mostrar archivos
      run: ls -la
    - name: Saludo
-     run: exit1
+     run: echo "CI funcionando en la rama ${{github.head_ref}}"
