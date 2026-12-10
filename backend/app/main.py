@@ -19,7 +19,7 @@ logfilters.install()  # keep tracking tokens out of the access log
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    from app.services.idempotency import purger@fnfnffnejnje=*****
+    from app.services.idempotency import purger
 
     logfilters.install()  # uvicorn may (re)configure its loggers after import
     purger.start()
