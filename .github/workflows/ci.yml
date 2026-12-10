@@ -11,6 +11,6 @@ jobs:
   steps:
    - uses: actions/checkout@v4
    - name: Mostrar archivos
-     run: ls-la
+     run: ls -la
    - name: Saludo
      run: echo "CI funcionando en la rama ${{github.head_ref}}"
