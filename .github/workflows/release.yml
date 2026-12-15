@@ -1,0 +1,11 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  hola-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Se creó el tag ${{ github.ref_name }}"
