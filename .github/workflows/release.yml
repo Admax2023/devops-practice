@@ -14,32 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Crear Release
-        uses: softprops/action-gh-release@v2
+      - name: Login en GHCR
+        uses: docker/login-action@v3
         with:
-          generate_release_notes: true
-    
-  deploy-staging:
-    runs-on: ubuntu-latest
-    needs: imagen
-    environment: staging
-    steps:
-     - name: Desplegar a staging
-       run: echo "Desplegando ${{ github.ref_name }} a STAGING"
-
-
-  deploy-production:
-    runs-on: ubuntu-latest
-    needs: deploy-staging
-    environment: production
-    steps:
-     - name: Desplegar a produccion
-       run: 
-
-
-       - name: Login en GHCR
-         uses: docker/login-action@v3
-         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
@@ -53,10 +30,37 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
 
-       -   name: Build y push
-           uses: docker/build-push-action@v6
-           with:
-           context: ./backend
-           push: true
-           tags: ${{ steps.meta.outputs.tags }}
-           labels: ${{ steps.meta.outputs.labels }}
+      - name: Build y push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  release:
+    runs-on: ubuntu-latest
+    needs: imagen
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Crear Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+
+  deploy-staging:
+    runs-on: ubuntu-latest
+    needs: imagen
+    environment: staging
+    steps:
+      - name: Desplegar a staging
+        run: echo "Desplegando ${{ github.ref_name }} a STAGING"
+
+  deploy-production:
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    environment: production
+    steps:
+      - name: Desplegar a produccion
+        run: echo "Desplegando ${{ github.ref_name }} a PRODUCCION"
